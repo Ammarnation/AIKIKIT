@@ -1,0 +1,325 @@
+import type {
+  AiReadinessAssessment,
+  EquipmentItem,
+  FarmerApplication,
+  NotificationItem,
+} from "../types/aikikit";
+
+export const HERO_IMAGE_PATH = "/src/assets/images/hero_kwara_farmland_1797604696934.jpg";
+export const MUSA_PORTRAIT_PATH = "/src/assets/images/farmer_musa_portrait_1797604699086.jpg";
+
+export const EQUIPMENT_CATALOG: EquipmentItem[] = [
+  {
+    id: "eq-irrigation-pump",
+    name: 'Agri-Force H-E 3" Hybrid Irrigation Pump',
+    category: "Irrigation",
+    priceNgn: 450000,
+    supplierName: "Ilorin Agro-Mechanics Ltd.",
+    supplierLocation: "Ilorin South, Kwara State",
+    supplierVerified: true,
+    warrantyMonths: 18,
+    leadTimeDays: 3,
+    stockCount: 14,
+    imagePath: "/src/assets/images/equip_irrigation_pump_1797604698035.jpg",
+    shortSpec: "3-inch high-flow intake · 60,000 L/hr · 28m head",
+    description:
+      "Built for dry-season Fadama and river-tributary irrigation across Kwara State. Includes 12m reinforced suction hose, quick-coupler fittings, and fuel-efficient GX-series engine with spare seal kit.",
+    keySpecs: [
+      { label: "Flow Capacity", value: "60,000 L / hour" },
+      { label: "Total Dynamic Head", value: "28 meters" },
+      { label: "Coverage", value: "Up to 3.0 hectares" },
+      { label: "Included Kit", value: "12m hose + brass foot valve" },
+    ],
+    idealCrops: "Dry-season tomatoes, pepper, okra, leafy greens, and nursery rice",
+  },
+  {
+    id: "eq-walking-tractor",
+    name: "GT-220 Two-Wheel Power Tiller Tractor",
+    category: "Land Prep",
+    priceNgn: 1350000,
+    supplierName: "Kwara Mechanization Hub",
+    supplierLocation: "Offa Road, Ilorin",
+    supplierVerified: true,
+    warrantyMonths: 24,
+    leadTimeDays: 5,
+    stockCount: 6,
+    imagePath: "/src/assets/images/equip_walking_tractor_1797604699591.jpg",
+    shortSpec: "12 HP diesel · Rotary tiller + ridger attachment",
+    description:
+      "Compact walk-behind tractor engineered for smallholder cooperatives and multi-hectare land preparation. Cuts manual clearing time by up to 75% and doubles as a haulage unit with trailer hitch.",
+    keySpecs: [
+      { label: "Engine Output", value: "12 HP air-cooled" },
+      { label: "Tilling Width", value: "800 mm rotary blade" },
+      { label: "Daily Capacity", value: "1.2 hectares / day" },
+      { label: "Attachments", value: "Rotary cultivator + ridger" },
+    ],
+    idealCrops: "Maize, sorghum, soy, yam ridges, and lowland rice paddies",
+  },
+  {
+    id: "eq-rice-thresher",
+    name: "Agri-Pro 500 Motorized Rice & Grain Thresher",
+    category: "Post-Harvest",
+    priceNgn: 680000,
+    supplierName: "North-Central Agro Tools",
+    supplierLocation: "Lafiagi / Edu Corridor, Kwara",
+    supplierVerified: true,
+    warrantyMonths: 18,
+    leadTimeDays: 4,
+    stockCount: 9,
+    imagePath: "/src/assets/images/equip_rice_thresher_1797604697184.jpg",
+    shortSpec: "500 kg/hr throughput · 98.5% clean separation",
+    description:
+      "Reduces post-harvest paddy shattering and stone contamination in Kwara's Patigi and Lafiagi rice belt. Towable pneumatic wheel frame enables shared fee-for-service income across neighbouring farms.",
+    keySpecs: [
+      { label: "Throughput", value: "450 – 550 kg / hour" },
+      { label: "Grain Loss Rate", value: "< 1.5%" },
+      { label: "Power Unit", value: "7.5 HP four-stroke" },
+      { label: "Mobility", value: "Pneumatic field wheels" },
+    ],
+    idealCrops: "Lowland paddy rice, sorghum, millet, and cowpea",
+  },
+  {
+    id: "eq-solar-coldroom",
+    name: "Agri-Cool 4°C Solar Cold Room (Cooperative Unit)",
+    category: "Cold Storage",
+    priceNgn: 2800000,
+    supplierName: "SunHarvest ColdChain Nigeria",
+    supplierLocation: "Asa Dam Industrial Layout, Ilorin",
+    supplierVerified: true,
+    warrantyMonths: 36,
+    leadTimeDays: 10,
+    stockCount: 3,
+    imagePath: "/src/assets/images/equip_solar_coldroom_1797604698928.jpg",
+    shortSpec: "3.5-ton produce capacity · Off-grid solar + LFP battery",
+    description:
+      "Off-grid walk-in cold storage hub that extends tomato and pepper shelf life from 2 days to 18 days, allowing smallholder groups to sell into peak urban market windows instead of distress-selling at harvest.",
+    keySpecs: [
+      { label: "Storage Volume", value: "150 crates (~3.5 tonnes)" },
+      { label: "Operating Temp", value: "4°C to 12°C adjustable" },
+      { label: "Autonomy", value: "48 hours battery reserve" },
+      { label: "Solar Array", value: "4.2 kWp rooftop PV" },
+    ],
+    idealCrops: "Tomatoes, bell peppers, okra, leafy vegetables, and mangoes",
+  },
+  {
+    id: "eq-solar-drip",
+    name: "Solar-Direct Submersible Drip Kit (1 Hectare)",
+    category: "Irrigation",
+    priceNgn: 390000,
+    supplierName: "Ilorin Agro-Mechanics Ltd.",
+    supplierLocation: "Ilorin South, Kwara State",
+    supplierVerified: true,
+    warrantyMonths: 24,
+    leadTimeDays: 4,
+    stockCount: 11,
+    schematicType: "drip_kit",
+    shortSpec: "Zero fuel cost · 450W PV panel + 10,000m drip lateral",
+    description:
+      "Complete pressurized drip irrigation kit powered directly by solar PV for shallow boreholes and farm wells. Minimizes water evaporation and delivers uniform root-zone moisture without ongoing petrol expenses.",
+    keySpecs: [
+      { label: "Solar Array", value: "450W monocrystalline PV" },
+      { label: "Pump Head", value: "Up to 35m borehole lift" },
+      { label: "Drip Laterals", value: "10,000m pressure-compensated" },
+      { label: "Water Savings", value: "Up to 55% vs flood irrigation" },
+    ],
+    idealCrops: "Tomatoes, habanero pepper, watermelon, and orchard seedlings",
+  },
+  {
+    id: "eq-cassava-grater",
+    name: "Stainless Cassava Grater & Hydraulic Press Bundle",
+    category: "Processing",
+    priceNgn: 520000,
+    supplierName: "Omu-Aran Agro Fabricators",
+    supplierLocation: "Omu-Aran, Kwara South",
+    supplierVerified: true,
+    warrantyMonths: 18,
+    leadTimeDays: 5,
+    stockCount: 8,
+    schematicType: "cassava_grater",
+    shortSpec: "Food-grade 304 stainless · 800 kg/hr grating + 30T jack",
+    description:
+      "Value-addition processing bundle turning raw cassava tubers into high-margin garri and high-quality cassava flour (HQCF) right at the farm gate.",
+    keySpecs: [
+      { label: "Drum Material", value: "Food-grade 304 stainless steel" },
+      { label: "Grating Rate", value: "800 kg tubers / hour" },
+      { label: "Dewaxing Press", value: "30-tonne hydraulic frame" },
+      { label: "Power Source", value: "6.5 HP petrol motor" },
+    ],
+    idealCrops: "Cassava roots for garri, fufu, and starch processing",
+  },
+];
+
+export const MUSA_DEFAULT_APPLICATION: FarmerApplication = {
+  id: "APP-KW-2026-014",
+  fullName: "Musa Abdullahi",
+  phone: "+234 803 412 8890",
+  communityLga: "Patigi / Edu Corridor",
+  state: "Kwara State, Nigeria",
+  farmingExperienceYears: 7,
+  experienceSummary:
+    "7 years cultivating dry-season tomatoes, tatase pepper, okra, and wet-season maize along the Niger River floodplains; previously rented seasonal pumps at high daily fees.",
+  farmlandHectares: 2.4,
+  farmlandAccessType: "2.4 ha secured family & community lease (verified by cooperative head)",
+  farmlandVerified: true,
+  waterSource: "Year-round perennial tributary stream 40m from plot boundary",
+  primaryCrops: "Dry-season tomatoes, pepper, okra; wet-season maize",
+  equipmentId: "eq-irrigation-pump",
+  equipmentName: 'Agri-Force H-E 3" Hybrid Irrigation Pump',
+  equipmentCategory: "Irrigation",
+  equipmentCostNgn: 450000,
+  currentMonthlyRevenueNgn: 115000,
+  projectedMonthlyRevenueNgn: 265000,
+  monthlyExpensesNgn: 85000,
+  desiredTenureMonths: 12,
+  cooperativeName: "Patigi Smallholder Irrigation Cooperative",
+  productivityGoal:
+    "Replace costly pump rentals (₦18,000/week) and expand dry-season vegetable cultivation from 0.8 ha to the full 2.4 ha plot.",
+  portraitPath: MUSA_PORTRAIT_PATH,
+  stage: "AI Assessed",
+  fundedAmountNgn: 150000,
+  paidInstallments: 0,
+  totalInstallments: 12,
+  submittedAt: "2026-12-14",
+  isDemoMusa: true,
+};
+
+export const INITIAL_APPLICATIONS: FarmerApplication[] = [
+  MUSA_DEFAULT_APPLICATION,
+  {
+    id: "APP-KW-2026-019",
+    fullName: "Aishat Suleiman",
+    phone: "+234 805 918 4412",
+    communityLga: "Omu-Aran / Irepodun",
+    state: "Kwara State, Nigeria",
+    farmingExperienceYears: 9,
+    experienceSummary:
+      "9 years leading a 12-woman cassava farming and garri processing cluster supplying Omu-Aran and Ilorin weekly markets.",
+    farmlandHectares: 3.8,
+    farmlandAccessType: "3.8 ha titled cooperative farmland",
+    farmlandVerified: true,
+    waterSource: "Rain-fed cassava with borehole water at processing shed",
+    primaryCrops: "Cassava (TME 419 variety) processed into yellow and white garri",
+    equipmentId: "eq-cassava-grater",
+    equipmentName: "Stainless Cassava Grater & Hydraulic Press Bundle",
+    equipmentCategory: "Processing",
+    equipmentCostNgn: 520000,
+    currentMonthlyRevenueNgn: 145000,
+    projectedMonthlyRevenueNgn: 310000,
+    monthlyExpensesNgn: 105000,
+    desiredTenureMonths: 12,
+    cooperativeName: "Irepodun Women Agro-Processors",
+    productivityGoal:
+      "Eliminate external milling queues and double weekly garri output with hygienic stainless steel processing.",
+    stage: "Active Repayment",
+    fundedAmountNgn: 520000,
+    paidInstallments: 5,
+    totalInstallments: 12,
+    submittedAt: "2026-07-02",
+  },
+  {
+    id: "APP-KW-2026-023",
+    fullName: "Ibrahim Balogun",
+    phone: "+234 812 304 7721",
+    communityLga: "Lafiagi / Edu",
+    state: "Kwara State, Nigeria",
+    farmingExperienceYears: 5,
+    experienceSummary:
+      "5 years cultivating lowland paddy rice and providing post-harvest bagging services for 18 neighbouring smallholders.",
+    farmlandHectares: 3.0,
+    farmlandAccessType: "3.0 ha verified long-term tenancy agreement",
+    farmlandVerified: true,
+    waterSource: "Seasonal Fadama wetland basin",
+    primaryCrops: "FARO 44 paddy rice and dry-season cowpea",
+    equipmentId: "eq-rice-thresher",
+    equipmentName: "Agri-Pro 500 Motorized Rice & Grain Thresher",
+    equipmentCategory: "Post-Harvest",
+    equipmentCostNgn: 680000,
+    currentMonthlyRevenueNgn: 130000,
+    projectedMonthlyRevenueNgn: 295000,
+    monthlyExpensesNgn: 95000,
+    desiredTenureMonths: 12,
+    cooperativeName: "Lafiagi Rice Growers Union",
+    productivityGoal:
+      "Cut post-harvest paddy losses from 14% to under 2% and earn threshing service fees across nearby farms.",
+    stage: "Equipment Matched",
+    fundedAmountNgn: 272000,
+    paidInstallments: 0,
+    totalInstallments: 12,
+    submittedAt: "2026-12-10",
+  },
+];
+
+export const INITIAL_ASSESSMENTS: Record<string, AiReadinessAssessment> = {
+  "APP-KW-2026-019": {
+    readinessTier: "High Readiness",
+    readinessSummary:
+      "Aishat Suleiman brings 9 years of continuous cassava processing experience and cooperative backing with clear margin expansion from in-house grating.",
+    applicantStrengths: [
+      {
+        title: "Established Cooperative Market Channel",
+        detail: "Existing weekly supply into Omu-Aran and Ilorin markets reduces off-take uncertainty.",
+      },
+      {
+        title: "High Value-Addition Economics",
+        detail: "Processing raw tubers into garri raises gross margin substantially while removing external milling fees.",
+      },
+    ],
+    potentialRisks: [
+      {
+        risk: "Fuel cost volatility for petrol-driven grater engine",
+        severity: "Moderate",
+        mitigation: "Maintain bulk fuel reserve funded from 5% operating buffer during peak cassava harvest.",
+      },
+    ],
+    equipmentSuitability: {
+      verdict: "Well Matched",
+      rationale: "800 kg/hr stainless steel grater and 30T press align cleanly with 3.8 ha cooperative tuber volume.",
+      technicalFitNotes: ["Food-grade 304 steel meets market hygiene standards", "Local maintenance available in Omu-Aran"],
+    },
+    repaymentCapacityAnalysis: {
+      estimatedMonthlySurplusNgn: 205000,
+      recommendedCadence: "Equal monthly installments aligned with weekly market cashflow",
+      stressTestNote: "Illustrative surplus remains positive even under a 25% drop in garri wholesale prices.",
+    },
+    recommendations: [
+      "Maintain simple daily throughput logbook for cooperative members.",
+      "Schedule 100-hour oil and belt inspection with Omu-Aran Agro Fabricators.",
+    ],
+    assessmentExplanation:
+      "Strong historical farming continuity, verified cooperative land tenure, and immediate elimination of third-party milling fees support resilient illustrative repayment capacity.",
+    advisoryDisclaimer:
+      "Illustrative decision-support analysis only. This assessment does not guarantee creditworthiness or automatic financing approval.",
+    assessedAt: "2026-07-05T10:00:00.000Z",
+    modelUsed: "Gemini 4 Hydrogen (Prior Sample Record)",
+  },
+};
+
+export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: "notif-1",
+    title: "Musa Abdullahi application ready for live AI review",
+    detail:
+      "₦450,000 Irrigation Pump request from Patigi / Edu Corridor has ₦150,000 illustrative early pledge and awaits fresh Gemini readiness evaluation.",
+    timestamp: "Today · 09:15",
+    category: "Application",
+    read: false,
+  },
+  {
+    id: "notif-2",
+    title: "Supplier stock confirmed in Ilorin South",
+    detail:
+      'Ilorin Agro-Mechanics Ltd. confirmed 14 units of Agri-Force H-E 3" Hybrid Irrigation Pump ready for 3-day dispatch.',
+    timestamp: "Yesterday · 16:40",
+    category: "Supplier",
+    read: false,
+  },
+  {
+    id: "notif-3",
+    title: "Installment #5 recorded for Aishat Suleiman",
+    detail:
+      "Illustrative asset ownership reached 46% on Cassava Grater & Hydraulic Press Bundle in Omu-Aran.",
+    timestamp: "3 days ago",
+    category: "Repayment",
+    read: true,
+  },
+];
