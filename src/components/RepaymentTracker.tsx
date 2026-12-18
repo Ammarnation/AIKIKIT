@@ -1,9 +1,9 @@
 import { Award, CheckCircle2, Circle, PlusCircle } from "lucide-react";
-import type { FarmerApplication, WorkspaceSection } from "../types/aikikit";
+import type { ApplicantProfile, WorkspaceSection } from "../types/aikikit";
 import { calculateFinancingSimulation, formatNaira } from "../utils/financing";
 
 interface RepaymentTrackerProps {
-  application: FarmerApplication;
+  application: ApplicantProfile;
   onRecordIllustrativePayment: (appId: string) => void;
   onNavigate: (section: WorkspaceSection) => void;
 }
@@ -18,7 +18,7 @@ export function RepaymentTracker({
     depositPercent: 10,
     annualFeePercent: 16,
     tenureMonths: application.totalInstallments || 12,
-    cadence: "harvest-aligned",
+    cadence: "equal-monthly",
   });
 
   const paidCount = Math.min(application.paidInstallments, sim.schedule.length);
@@ -40,13 +40,14 @@ export function RepaymentTracker({
       <div className="flex flex-col justify-between gap-4 border-b border-[#E5E1D8] pb-5 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-medium text-[#9A6F07]">
-            Asset Equity & Repayment Ledger · {application.id}
+            Asset Equity & Repayment Ledger · {application.industrySector} · {application.id}
           </p>
           <h1 className="mt-1 font-display text-2xl font-semibold text-[#133A27] sm:text-3xl">
             Repayment & Asset Ownership Tracker
           </h1>
           <p className="mt-1 text-sm text-[#4A5850]">
-            {application.fullName} · {application.equipmentName} ({formatNaira(application.equipmentCostNgn)} illustrative)
+            {application.fullName} ({application.occupation}) · {application.equipmentName} (
+            {formatNaira(application.equipmentCostNgn)} illustrative)
           </p>
         </div>
 
@@ -71,17 +72,15 @@ export function RepaymentTracker({
 
       <div className="rounded-xl border border-[#D4A838]/50 bg-[#F9F3E3] px-4 py-3 text-xs text-[#5C4305]">
         <span className="font-semibold text-[#133A27]">Illustrative Ledger: </span>
-        Repayment installments and ownership percentages shown here demonstrate AikiKit’s lease-to-own progression. Recording a demo installment updates simulation state only.
+        Repayment installments and ownership percentages demonstrate AikiKit’s universal lease-to-own progression for any financed equipment. Recording a demo installment updates simulation state only.
       </div>
 
       {!isRepaymentActive && (
         <div className="flex flex-col justify-between gap-3 rounded-xl border border-[#E5E1D8] bg-white p-5 sm:flex-row sm:items-center">
           <div className="text-xs text-[#4A5850]">
-            <p className="font-semibold text-[#133A27]">
-              Current Stage: {application.stage}
-            </p>
+            <p className="font-semibold text-[#133A27]">Current Stage: {application.stage}</p>
             <p className="mt-0.5">
-              Once investor funding reaches 100% and the supplier dispatches the equipment, scheduled repayments begin automatically. You can still test the installment tracker using the demo button above.
+              Once investor funding reaches 100% and the supplier dispatches the equipment, scheduled repayments begin. You can still test the ownership progression using the demo installment button above.
             </p>
           </div>
           <button
@@ -98,7 +97,7 @@ export function RepaymentTracker({
       <section className="rounded-xl border border-[#E5E1D8] bg-white p-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-medium text-[#5E6D63]">Cumulative Farmer Ownership Equity</p>
+            <p className="text-xs font-medium text-[#5E6D63]">Cumulative Worker Ownership Equity</p>
             <p className="mt-1 font-mono text-3xl font-semibold text-[#133A27] tabular-nums">
               {ownershipPercent}% Owned
             </p>
@@ -111,7 +110,8 @@ export function RepaymentTracker({
               </span>
             </p>
             <p className="mt-0.5">
-              Title Custodian: {isCompleted ? application.fullName : "AikiKit Asset Trust (Lease-to-Own)"}
+              Title Custodian:{" "}
+              {isCompleted ? application.fullName : "AikiKit Asset Trust (Lease-to-Own)"}
             </p>
           </div>
         </div>
@@ -153,7 +153,6 @@ export function RepaymentTracker({
         </div>
       </section>
 
-      {/* Ownership Certificate Banner when 100% Complete */}
       {isCompleted && (
         <section className="rounded-xl border border-[#15803D]/40 bg-[#E8F1EC] p-6">
           <div className="flex items-start gap-4">
@@ -166,7 +165,7 @@ export function RepaymentTracker({
                 Full Title Transferred to {application.fullName}
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-[#2C3831]">
-                All {sim.schedule.length} illustrative installments for the {application.equipmentName} ({application.id}) are marked complete. Full unencumbered ownership rests with the farmer.
+                All {sim.schedule.length} illustrative installments for the {application.equipmentName} ({application.id}) are marked complete. Full unencumbered ownership rests with {application.fullName}.
               </p>
             </div>
           </div>
@@ -175,11 +174,11 @@ export function RepaymentTracker({
 
       {/* Installment Ledger Table */}
       <section className="overflow-hidden rounded-xl border border-[#E5E1D8] bg-white">
-        <div className="flex items-center justify-between border-b border-[#E5E1D8] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5E1D8] px-5 py-4">
           <h2 className="font-display text-lg font-semibold text-[#133A27]">
             Installment & Equity Ledger (Illustrative)
           </h2>
-          <span className="text-xs text-[#6B7A70]">Harvest-aligned schedule</span>
+          <span className="text-xs text-[#6B7A70]">Structured lease-to-own schedule</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -188,7 +187,7 @@ export function RepaymentTracker({
               <tr>
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium">#</th>
-                <th className="px-4 py-3 font-medium">Cycle Period</th>
+                <th className="px-4 py-3 font-medium">Period</th>
                 <th className="px-4 py-3 text-right font-medium">Installment</th>
                 <th className="px-4 py-3 text-right font-medium">Balance After</th>
                 <th className="px-4 py-3 text-right font-medium">Ownership</th>
@@ -221,7 +220,7 @@ export function RepaymentTracker({
                     <td className="px-4 py-3 font-mono text-[#5E6D63] tabular-nums">
                       {row.installmentNumber}
                     </td>
-                    <td className="px-4 py-3 text-[#141C17]">{row.monthLabel}</td>
+                    <td className="px-4 py-3 text-[#141C17]">{row.periodLabel}</td>
                     <td className="px-4 py-3 text-right font-mono font-medium text-[#133A27] tabular-nums">
                       {formatNaira(row.totalPaymentNgn)}
                     </td>

@@ -24,39 +24,31 @@ export function EquipmentVisual({ item, className = "aspect-[4/3] w-full" }: Equ
     );
   }
 
-  if (item.schematicType === "drip_kit") {
+  if (item.schematicType === "carpentry_saw") {
     return (
       <div
-        className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F2F5F2] via-[#FAF8F4] to-[#E9EFEA] p-5 ${className}`}
+        className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F7F4EC] via-[#FAF8F4] to-[#ECE7DA] p-5 ${className}`}
       >
         <div className="flex items-center justify-between text-[11px] font-medium text-[#133A27]/75">
-          <span>Technical Layout</span>
-          <span className="font-mono tabular-nums">1.0 HA DRIP GRID</span>
+          <span>Workshop Blueprint</span>
+          <span className="font-mono tabular-nums">2,200W · 330MM PLANER</span>
         </div>
-        <svg viewBox="0 0 320 150" className="my-2 h-full w-full" aria-label="Solar Drip Irrigation Kit Schematic">
-          {/* Solar panel */}
-          <rect x="24" y="18" width="64" height="36" rx="3" fill="#133A27" stroke="#0B2418" strokeWidth="1.5" />
-          <line x1="24" y1="36" x2="88" y2="36" stroke="#D4A838" strokeWidth="1" strokeOpacity="0.6" />
-          <line x1="45" y1="18" x2="45" y2="54" stroke="#D4A838" strokeWidth="1" strokeOpacity="0.6" />
-          <line x1="67" y1="18" x2="67" y2="54" stroke="#D4A838" strokeWidth="1" strokeOpacity="0.6" />
-          {/* Power line to borehole pump */}
-          <path d="M56 54 L56 82 L94 82" fill="none" stroke="#B8860B" strokeWidth="2" strokeDasharray="4 3" />
-          {/* Submersible pump tank */}
-          <rect x="94" y="64" width="38" height="44" rx="4" fill="#FFFFFF" stroke="#133A27" strokeWidth="2" />
-          <circle cx="113" cy="86" r="10" fill="#E8F1EC" stroke="#133A27" strokeWidth="1.5" />
-          {/* Mainline header */}
-          <line x1="132" y1="86" x2="292" y2="86" stroke="#133A27" strokeWidth="3" />
-          {/* Drip laterals */}
-          {[162, 198, 234, 270].map((x) => (
-            <g key={x}>
-              <line x1={x} y1="34" x2={x} y2="132" stroke="#236143" strokeWidth="1.8" />
-              {[48, 70, 104, 124].map((y) => (
-                <circle key={y} cx={x} cy={y} r="2.5" fill="#B8860B" />
-              ))}
-            </g>
-          ))}
-          <text x="24" y="136" fontSize="9" fill="#133A27" fontFamily="monospace">
-            450W PV + 10,000m LATERALS
+        <svg viewBox="0 0 320 150" className="my-2 h-full w-full" aria-label="Precision Table Saw and Planer Schematic">
+          {/* Table saw deck */}
+          <rect x="26" y="48" width="128" height="14" rx="2" fill="#133A27" />
+          <rect x="40" y="62" width="100" height="58" fill="#FFFFFF" stroke="#133A27" strokeWidth="2" />
+          {/* Circular saw blade */}
+          <path d="M72 48 A20 20 0 0 1 112 48 Z" fill="#D4A838" stroke="#133A27" strokeWidth="1.5" />
+          <line x1="92" y1="22" x2="92" y2="48" stroke="#133A27" strokeWidth="1.5" strokeDasharray="3 2" />
+          {/* Rip fence */}
+          <rect x="118" y="38" width="10" height="10" fill="#B8860B" />
+          {/* Thickness planer unit */}
+          <rect x="184" y="42" width="108" height="78" rx="4" fill="#E8F1EC" stroke="#133A27" strokeWidth="2" />
+          <rect x="200" y="54" width="76" height="22" rx="2" fill="#133A27" />
+          <circle cx="238" cy="65" r="7" fill="#D4A838" />
+          <line x1="194" y1="92" x2="282" y2="92" stroke="#236143" strokeWidth="2" />
+          <text x="26" y="138" fontSize="9" fill="#133A27" fontFamily="monospace">
+            10&quot; TABLE SAW + 330MM THICKNESS PLANER
           </text>
         </svg>
         <div className="text-[11px] text-[#4A5850]">{item.shortSpec}</div>
@@ -64,33 +56,33 @@ export function EquipmentVisual({ item, className = "aspect-[4/3] w-full" }: Equ
     );
   }
 
-  if (item.schematicType === "cassava_grater") {
+  if (item.schematicType === "media_kit") {
     return (
       <div
-        className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F7F4EC] via-[#FAF8F4] to-[#ECE7DA] p-5 ${className}`}
+        className={`relative flex flex-col justify-between overflow-hidden bg-gradient-to-br from-[#F2F5F2] via-[#FAF8F4] to-[#E9EFEA] p-5 ${className}`}
       >
         <div className="flex items-center justify-between text-[11px] font-medium text-[#133A27]/75">
-          <span>Fabrication Spec</span>
-          <span className="font-mono tabular-nums">304 STAINLESS · 30T</span>
+          <span>Production Kit Layout</span>
+          <span className="font-mono tabular-nums">4K60 · DUAL 200W LED</span>
         </div>
-        <svg viewBox="0 0 320 150" className="my-2 h-full w-full" aria-label="Cassava Grater and Press Schematic">
-          {/* Hopper */}
-          <polygon points="44,24 128,24 112,56 60,56" fill="#FFFFFF" stroke="#133A27" strokeWidth="2" />
-          {/* Grating drum housing */}
-          <rect x="48" y="56" width="76" height="44" rx="4" fill="#133A27" />
-          <circle cx="86" cy="78" r="14" fill="#FAF8F4" stroke="#D4A838" strokeWidth="2" />
-          <line x1="56" y1="100" x2="56" y2="124" stroke="#133A27" strokeWidth="3" />
-          <line x1="116" y1="100" x2="116" y2="124" stroke="#133A27" strokeWidth="3" />
-          {/* Transfer arrow */}
-          <path d="M138 78 L174 78" stroke="#B8860B" strokeWidth="2" strokeDasharray="3 3" />
-          {/* 30T Hydraulic Press Frame */}
-          <rect x="188" y="28" width="94" height="96" fill="none" stroke="#133A27" strokeWidth="2.5" />
-          <rect x="224" y="34" width="22" height="26" fill="#B8860B" />
-          <rect x="200" y="64" width="70" height="42" rx="2" fill="#E8F1EC" stroke="#236143" strokeWidth="1.5" />
-          <line x1="200" y1="78" x2="270" y2="78" stroke="#236143" strokeWidth="1" />
-          <line x1="200" y1="92" x2="270" y2="92" stroke="#236143" strokeWidth="1" />
-          <text x="188" y="138" fontSize="9" fill="#133A27" fontFamily="monospace">
-            800 KG/HR GRATER + PRESS
+        <svg viewBox="0 0 320 150" className="my-2 h-full w-full" aria-label="Mirrorless Camera and Studio Lighting Schematic">
+          {/* Camera body */}
+          <rect x="34" y="44" width="82" height="58" rx="5" fill="#133A27" />
+          <rect x="52" y="34" width="32" height="12" rx="2" fill="#133A27" />
+          {/* Lens */}
+          <circle cx="75" cy="73" r="21" fill="#FFFFFF" stroke="#D4A838" strokeWidth="2.5" />
+          <circle cx="75" cy="73" r="11" fill="#0B2418" />
+          {/* Dual studio softboxes */}
+          <polygon points="168,26 218,38 218,74 168,86" fill="#FAF8F4" stroke="#133A27" strokeWidth="2" />
+          <line x1="193" y1="80" x2="193" y2="122" stroke="#133A27" strokeWidth="2.5" />
+          <line x1="176" y1="122" x2="210" y2="122" stroke="#133A27" strokeWidth="2" />
+
+          <polygon points="240,26 290,38 290,74 240,86" fill="#FAF8F4" stroke="#133A27" strokeWidth="2" />
+          <line x1="265" y1="80" x2="265" y2="122" stroke="#133A27" strokeWidth="2.5" />
+          <line x1="248" y1="122" x2="282" y2="122" stroke="#133A27" strokeWidth="2" />
+
+          <text x="34" y="138" fontSize="9" fill="#133A27" fontFamily="monospace">
+            4K BODY + 24-70MM F/2.8 + DUAL COB LED + GIMBAL
           </text>
         </svg>
         <div className="text-[11px] text-[#4A5850]">{item.shortSpec}</div>

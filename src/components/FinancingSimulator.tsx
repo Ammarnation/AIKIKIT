@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { EQUIPMENT_CATALOG } from "../data/mockData";
-import type { FarmerApplication } from "../types/aikikit";
+import type { ApplicantProfile } from "../types/aikikit";
 import { calculateFinancingSimulation, formatNaira } from "../utils/financing";
 
 interface FinancingSimulatorProps {
-  selectedApplication: FarmerApplication;
+  selectedApplication: ApplicantProfile;
   preselectedEquipmentId?: string | null;
 }
 
@@ -24,17 +24,17 @@ export function FinancingSimulator({
     selectedApplication.desiredTenureMonths || 12
   );
   const [annualFeePercent, setAnnualFeePercent] = useState<number>(16);
-  const [cadence, setCadence] = useState<"equal-monthly" | "harvest-aligned">("harvest-aligned");
+  const [cadence, setCadence] = useState<"equal-monthly" | "cycle-aligned">("equal-monthly");
 
   useEffect(() => {
-    if (preselectedEquipmentId) {
-      const found = EQUIPMENT_CATALOG.find((e) => e.id === preselectedEquipmentId);
-      if (found) {
-        setEquipmentId(found.id);
-        setAssetCostNgn(found.priceNgn);
-      }
+    const targetId = preselectedEquipmentId || selectedApplication.equipmentId;
+    const found = EQUIPMENT_CATALOG.find((e) => e.id === targetId);
+    if (found) {
+      setEquipmentId(found.id);
+      setAssetCostNgn(found.priceNgn);
     }
-  }, [preselectedEquipmentId]);
+    setTenureMonths(selectedApplication.desiredTenureMonths || 12);
+  }, [preselectedEquipmentId, selectedApplication.id, selectedApplication.equipmentId, selectedApplication.desiredTenureMonths]);
 
   const handleEquipmentSelect = (id: string) => {
     setEquipmentId(id);
@@ -75,19 +75,17 @@ export function FinancingSimulator({
             Equipment Financing Simulator
           </h1>
           <p className="mt-1 text-sm text-[#4A5850]">
-            Model illustrative repayment schedules, harvest-aligned installments, and cashflow coverage against {selectedApplication.fullName}’s estimated farm surplus.
+            Model illustrative repayment schedules across any trade equipment against {selectedApplication.fullName}’s ({selectedApplication.occupation}) estimated monthly surplus.
           </p>
         </div>
       </div>
 
-      {/* Prominent Illustrative Label */}
       <div className="rounded-xl border border-[#D4A838]/50 bg-[#F9F3E3] px-4 py-3 text-xs text-[#5C4305]">
         <span className="font-semibold text-[#133A27]">Illustrative Demonstration: </span>
-        All amounts, financing fee rates, and surplus coverage ratios shown below are illustrative planning projections and do not constitute a credit offer or binding contract.
+        All amounts, financing fee rates, and surplus coverage ratios shown below are illustrative planning projections and do not constitute a binding credit offer.
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Controls Column */}
         <section className="space-y-5 rounded-xl border border-[#E5E1D8] bg-white p-6 lg:col-span-5">
           <h2 className="font-display text-lg font-semibold text-[#133A27]">Financing Parameters</h2>
 
@@ -103,7 +101,7 @@ export function FinancingSimulator({
             >
               {EQUIPMENT_CATALOG.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.name} ({formatNaira(item.priceNgn)})
+                  [{item.category}] {item.name} ({formatNaira(item.priceNgn)})
                 </option>
               ))}
             </select>
@@ -122,23 +120,23 @@ export function FinancingSimulator({
               id="sim-cost"
               type="range"
               min={150000}
-              max={3000000}
-              step={25000}
+              max={2000000}
+              step={10000}
               value={assetCostNgn}
               onChange={(e) => setAssetCostNgn(Number(e.target.value))}
               className="mt-2 w-full accent-[#133A27]"
             />
             <div className="mt-1 flex justify-between font-mono text-[11px] text-[#6B7A70] tabular-nums">
               <span>₦150k</span>
-              <span>₦1.5M</span>
-              <span>₦3.0M</span>
+              <span>₦1.0M</span>
+              <span>₦2.0M</span>
             </div>
           </div>
 
           <div>
             <div className="flex items-center justify-between text-xs">
               <label htmlFor="sim-deposit" className="font-medium text-[#3E4C43]">
-                Farmer Commitment Deposit
+                Applicant Commitment Deposit
               </label>
               <span className="font-mono font-semibold text-[#133A27] tabular-nums">
                 {depositPercent}% ({formatNaira(sim.depositAmountNgn)})
@@ -202,17 +200,6 @@ export function FinancingSimulator({
             <div className="mt-1.5 grid grid-cols-2 gap-2">
               <button
                 type="button"
-                onClick={() => setCadence("harvest-aligned")}
-                className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
-                  cadence === "harvest-aligned"
-                    ? "border-[#133A27] bg-[#133A27] text-white"
-                    : "border-[#D5CFC3] bg-[#FAF8F4] text-[#133A27]"
-                }`}
-              >
-                Harvest-Aligned
-              </button>
-              <button
-                type="button"
                 onClick={() => setCadence("equal-monthly")}
                 className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
                   cadence === "equal-monthly"
@@ -222,14 +209,24 @@ export function FinancingSimulator({
               >
                 Equal Monthly
               </button>
+              <button
+                type="button"
+                onClick={() => setCadence("cycle-aligned")}
+                className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                  cadence === "cycle-aligned"
+                    ? "border-[#133A27] bg-[#133A27] text-white"
+                    : "border-[#D5CFC3] bg-[#FAF8F4] text-[#133A27]"
+                }`}
+              >
+                Revenue-Cycle Aligned
+              </button>
             </div>
             <p className="mt-1.5 text-[11px] text-[#6B7A70]">
-              Harvest-aligned schedules lower installments during planting months and increase them during harvest windows.
+              Revenue-cycle alignment weights higher installments into peak retail, contract, or harvest months.
             </p>
           </div>
         </section>
 
-        {/* Output Summary + Table Column */}
         <div className="space-y-6 lg:col-span-7">
           <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[#E5E1D8] bg-[#E5E1D8] sm:grid-cols-4">
             <div className="bg-white p-4">
@@ -245,7 +242,7 @@ export function FinancingSimulator({
                 {formatNaira(sim.averageMonthlyPaymentNgn)}
               </p>
               <p className="text-[11px] text-[#6B7A70]">
-                {cadence === "harvest-aligned"
+                {cadence === "cycle-aligned"
                   ? `${formatNaira(sim.offPeakMonthPaymentNgn)}–${formatNaira(sim.peakMonthPaymentNgn)}`
                   : "Fixed monthly"}
               </p>
@@ -255,9 +252,7 @@ export function FinancingSimulator({
               <p className="mt-1 font-mono text-lg font-semibold text-[#133A27] tabular-nums">
                 {formatNaira(sim.totalRepaymentNgn)}
               </p>
-              <p className="text-[11px] text-[#6B7A70]">
-                Fee: {formatNaira(sim.totalFinancingFeeNgn)}
-              </p>
+              <p className="text-[11px] text-[#6B7A70]">Fee: {formatNaira(sim.totalFinancingFeeNgn)}</p>
             </div>
             <div className="bg-white p-4">
               <p className="text-[11px] text-[#5E6D63]">Surplus Coverage</p>
@@ -294,9 +289,7 @@ export function FinancingSimulator({
                       <td className="px-4 py-2.5 font-mono text-[#6B7A70] tabular-nums">
                         {row.installmentNumber}
                       </td>
-                      <td className="px-4 py-2.5 text-[#141C17]">
-                        <span>{row.monthLabel}</span>
-                      </td>
+                      <td className="px-4 py-2.5 text-[#141C17]">{row.periodLabel}</td>
                       <td className="px-4 py-2.5 text-right font-mono font-medium text-[#133A27] tabular-nums">
                         {formatNaira(row.totalPaymentNgn)}
                       </td>

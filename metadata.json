@@ -1,6 +1,6 @@
 {
   "name": "AikiKit",
-  "description": "AI-powered agricultural equipment financing platform connecting smallholder farmers in Kwara State, Nigeria with asset investors and verified equipment suppliers.",
+  "description": "Multi-sector AI-powered equipment financing platform connecting skilled workers across tailoring, automotive repair, carpentry, welding, media, and agriculture with investors and verified equipment suppliers.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

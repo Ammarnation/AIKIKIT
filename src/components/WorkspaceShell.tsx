@@ -13,13 +13,13 @@ import {
   TrendingUp,
   X,
 } from "lucide-react";
-import type { FarmerApplication, NotificationItem, WorkspaceSection } from "../types/aikikit";
+import type { ApplicantProfile, NotificationItem, WorkspaceSection } from "../types/aikikit";
 import { formatNaira } from "../utils/financing";
 
 interface WorkspaceShellProps {
   activeSection: Exclude<WorkspaceSection, "landing">;
   onNavigate: (section: WorkspaceSection) => void;
-  applications: FarmerApplication[];
+  applications: ApplicantProfile[];
   selectedAppId: string;
   onSelectApp: (id: string) => void;
   notifications: NotificationItem[];
@@ -34,8 +34,8 @@ const NAV_ITEMS: {
   roleHint: string;
   icon: typeof ClipboardList;
 }[] = [
-  { id: "apply", label: "Farmer Application", roleHint: "Applicant", icon: ClipboardList },
-  { id: "assessment", label: "AI Readiness Review", roleHint: "Gemini AI", icon: Sparkles },
+  { id: "apply", label: "Worker Application", roleHint: "Applicants", icon: ClipboardList },
+  { id: "assessment", label: "AI Readiness Review", roleHint: "Live AI", icon: Sparkles },
   { id: "marketplace", label: "Equipment Marketplace", roleHint: "Suppliers", icon: Store },
   { id: "simulator", label: "Financing Simulator", roleHint: "Terms", icon: Calculator },
   { id: "investor", label: "Investor Dashboard", roleHint: "Financiers", icon: Landmark },
@@ -63,7 +63,6 @@ export function WorkspaceShell({
 
   return (
     <div className="flex min-h-screen bg-[#FAF8F4] text-[#141C17]">
-      {/* Mobile Sidebar Backdrop */}
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -74,7 +73,7 @@ export function WorkspaceShell({
 
       {/* Left Workspace Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-68 flex-col justify-between border-r border-[#E5E1D8] bg-[#133A27] text-white transition-transform duration-200 lg:static lg:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col justify-between border-r border-[#E5E1D8] bg-[#133A27] text-white transition-transform duration-200 lg:static lg:translate-x-0 ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -101,7 +100,7 @@ export function WorkspaceShell({
           {/* Active Applicant Switcher */}
           <div className="border-b border-white/15 px-5 py-4">
             <label htmlFor="active-applicant-select" className="block text-[11px] font-medium text-white/70">
-              Active Farmer File
+              Active Applicant File
             </label>
             <select
               id="active-applicant-select"
@@ -111,13 +110,13 @@ export function WorkspaceShell({
             >
               {applications.map((app) => (
                 <option key={app.id} value={app.id}>
-                  {app.fullName} — {formatNaira(app.equipmentCostNgn)}
+                  {app.fullName} ({app.industrySector}) — {formatNaira(app.equipmentCostNgn)}
                 </option>
               ))}
             </select>
             {selectedApp && (
               <p className="mt-2 truncate text-[11px] text-white/75">
-                {selectedApp.stage} · {selectedApp.communityLga}
+                {selectedApp.occupation} · {selectedApp.stage}
               </p>
             )}
           </div>
@@ -179,7 +178,6 @@ export function WorkspaceShell({
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Contextual Workspace Top Header */}
         <header className="sticky top-0 z-20 flex items-center justify-between gap-4 border-b border-[#E5E1D8] bg-white px-5 py-3.5 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -221,7 +219,6 @@ export function WorkspaceShell({
               AI Readiness
             </button>
 
-            {/* Notifications Popover */}
             {notifOpen && (
               <div className="absolute right-0 top-12 z-40 w-80 sm:w-96 rounded-xl border border-[#E5E1D8] bg-white shadow-lg">
                 <div className="flex items-center justify-between border-b border-[#E5E1D8] px-4 py-3">
@@ -267,7 +264,6 @@ export function WorkspaceShell({
           </div>
         </header>
 
-        {/* Main Scroll Viewport */}
         <main className="mx-auto w-full max-w-[1200px] flex-1 p-5 lg:p-8">{children}</main>
       </div>
     </div>

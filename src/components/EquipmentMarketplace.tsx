@@ -12,11 +12,12 @@ interface EquipmentMarketplaceProps {
 
 const CATEGORIES: EquipmentCategory[] = [
   "All",
-  "Irrigation",
-  "Land Prep",
-  "Post-Harvest",
-  "Cold Storage",
-  "Processing",
+  "Fashion & Tailoring",
+  "Automotive & Diagnostics",
+  "Agriculture",
+  "Welding & Fabrication",
+  "Carpentry & Woodwork",
+  "Media & Production",
 ];
 
 export function EquipmentMarketplace({
@@ -35,7 +36,8 @@ export function EquipmentMarketplace({
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.supplierName.toLowerCase().includes(q) ||
-        item.idealCrops.toLowerCase().includes(q);
+        item.idealUseCases.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
       return matchCat && matchText;
     });
   }, [category, query]);
@@ -44,12 +46,14 @@ export function EquipmentMarketplace({
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 border-b border-[#E5E1D8] pb-5 md:flex-row md:items-end">
         <div>
-          <p className="text-xs font-medium text-[#9A6F07]">Verified Supplier Catalog · Kwara Corridor</p>
+          <p className="text-xs font-medium text-[#9A6F07]">
+            Verified Supplier Catalog · Multi-Industry Equipment
+          </p>
           <h1 className="mt-1 font-display text-2xl font-semibold text-[#133A27] sm:text-3xl">
             Productive Equipment Marketplace
           </h1>
           <p className="mt-1 text-sm text-[#4A5850]">
-            Financed capital is disbursed directly to vetted suppliers upon investor allocation—never as unverified cash. Prices shown are illustrative.
+            Financed funds settle directly with vetted equipment suppliers across tailoring, auto repair, fabrication, carpentry, media, and agriculture. Prices are illustrative.
           </p>
         </div>
 
@@ -59,7 +63,7 @@ export function EquipmentMarketplace({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pumps, crops, suppliers..."
+            placeholder="Search sewing, diagnostic, pump..."
             className="w-full rounded-lg border border-[#D5CFC3] bg-white py-2 pl-9 pr-3 text-sm text-[#141C17] focus:border-[#133A27] focus:outline-none"
           />
         </div>
@@ -74,7 +78,7 @@ export function EquipmentMarketplace({
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? "bg-[#133A27] text-white"
                   : "text-[#4A5850] hover:bg-[#FAF8F4] hover:text-[#133A27]"
@@ -86,14 +90,13 @@ export function EquipmentMarketplace({
         })}
       </div>
 
-      {/* Empty Search State */}
       {filtered.length === 0 ? (
         <div className="rounded-xl border border-[#E5E1D8] bg-white p-10 text-center">
           <p className="font-display text-lg font-semibold text-[#133A27]">
             No matching equipment found
           </p>
           <p className="mt-1 text-sm text-[#5E6D63]">
-            Adjust your search keywords or reset the category filter to view all verified listings.
+            Adjust your search keywords or reset the category filter to view all verified equipment.
           </p>
           <button
             type="button"
@@ -216,19 +219,19 @@ export function EquipmentMarketplace({
                 </div>
                 <div className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-[#9A6F07]" />
-                  <span>{selectedItem.leadTimeDays}-day Kwara dispatch</span>
+                  <span>{selectedItem.leadTimeDays}-day verified dispatch</span>
                 </div>
                 <div>
                   <span className="font-mono font-semibold text-[#133A27] tabular-nums">
                     {selectedItem.stockCount} units
                   </span>{" "}
-                  in Ilorin/Lafiagi depot
+                  ready at {selectedItem.supplierLocation}
                 </div>
               </div>
 
               <div className="text-xs text-[#4A5850]">
-                <span className="font-semibold text-[#133A27]">Ideal Crops: </span>
-                {selectedItem.idealCrops}
+                <span className="font-semibold text-[#133A27]">Ideal Applications: </span>
+                {selectedItem.idealUseCases}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2">

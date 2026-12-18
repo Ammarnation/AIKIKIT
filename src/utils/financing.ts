@@ -7,10 +7,10 @@ export function formatNaira(amount: number): string {
 
 export interface SimulationParams {
   assetCostNgn: number;
-  depositPercent: number; // e.g., 10
-  annualFeePercent: number; // illustrative platform & asset protection rate, e.g., 16
-  tenureMonths: number; // 6..24
-  cadence: "equal-monthly" | "harvest-aligned";
+  depositPercent: number;
+  annualFeePercent: number;
+  tenureMonths: number;
+  cadence: "equal-monthly" | "cycle-aligned";
   projectedMonthlyRevenueNgn?: number;
   monthlyExpensesNgn?: number;
 }
@@ -29,21 +29,6 @@ export interface SimulationSummary {
   schedule: RepaymentScheduleRow[];
 }
 
-const MONTH_NAMES = [
-  "Month 1 (Dry Season)",
-  "Month 2 (Dry Season)",
-  "Month 3 (Early Harvest)",
-  "Month 4 (Early Harvest)",
-  "Month 5 (Planting)",
-  "Month 6 (Mid-Season)",
-  "Month 7 (Wet Growth)",
-  "Month 8 (Main Harvest)",
-  "Month 9 (Main Harvest)",
-  "Month 10 (Post-Harvest)",
-  "Month 11 (Dry Prep)",
-  "Month 12 (Dry Harvest)",
-];
-
 export function calculateFinancingSimulation(params: SimulationParams): SimulationSummary {
   const assetCostNgn = Math.max(50000, params.assetCostNgn);
   const depositAmountNgn = Math.round(assetCostNgn * (params.depositPercent / 100));
@@ -55,60 +40,68 @@ export function calculateFinancingSimulation(params: SimulationParams): Simulati
   const schedule: RepaymentScheduleRow[] = [];
   const baseInstallment = totalRepaymentNgn / params.tenureMonths;
 
-  // Build weights for harvest-aligned vs equal-monthly
   const weights: number[] = [];
   for (let i = 0; i < params.tenureMonths; i++) {
     const cyclePos = i % 12;
-    const isHarvestPeak = cyclePos === 2 || cyclePos === 3 || cyclePos === 7 || cyclePos === 8 || cyclePos === 11;
-    if (params.cadence === "harvest-aligned") {
-      weights.push(isHarvestPeak ? 1.35 : 0.75);
+    const isPeakCycle = cyclePos === 2 || cyclePos === 3 || cyclePos === 7 || cyclePos === 8 || cyclePos === 11;
+    if (params.cadence === "cycle-aligned") {
+      weights.push(isPeakCycle ? 1.3 : 0.78);
     } else {
       weights.push(1);
     }
   }
   const weightSum = weights.reduce((acc, w) => acc + w, 0) || 1;
 
-  let cumulativePaid = depositAmountNgn;
   let remainingTotal = totalRepaymentNgn;
+  let accumulatedFee = 0;
   let peakMonthPaymentNgn = 0;
   let offPeakMonthPaymentNgn = Infinity;
 
   for (let i = 0; i < params.tenureMonths; i++) {
     const cyclePos = i % 12;
-    const isHarvestPeak = cyclePos === 2 || cyclePos === 3 || cyclePos === 7 || cyclePos === 8 || cyclePos === 11;
+    const isPeakCycle = cyclePos === 2 || cyclePos === 3 || cyclePos === 7 || cyclePos === 8 || cyclePos === 11;
     const isLast = i === params.tenureMonths - 1;
     const rawTotal = isLast
       ? remainingTotal
       : Math.round((totalRepaymentNgn * weights[i]) / weightSum);
 
     const payment = Math.max(0, rawTotal);
-    const feeShare = Math.round((payment * totalFinancingFeeNgn) / Math.max(1, totalRepaymentNgn));
+    const feeShare = isLast
+      ? Math.max(0, Math.min(payment, totalFinancingFeeNgn - accumulatedFee))
+      : Math.min(payment, Math.round((payment * totalFinancingFeeNgn) / Math.max(1, totalRepaymentNgn)));
+    accumulatedFee += feeShare;
     const principalShare = Math.max(0, payment - feeShare);
 
     remainingTotal = Math.max(0, remainingTotal - payment);
-    cumulativePaid += principalShare;
 
     const ownershipPercent = isLast
       ? 100
-      : Math.min(99, Math.round(((assetCostNgn - (financedPrincipalNgn * (remainingTotal / Math.max(1, totalRepaymentNgn)))) / assetCostNgn) * 100));
+      : Math.min(
+          99,
+          Math.round(
+            ((assetCostNgn - financedPrincipalNgn * (remainingTotal / Math.max(1, totalRepaymentNgn))) /
+              assetCostNgn) *
+              100
+          )
+        );
 
     if (payment > peakMonthPaymentNgn) peakMonthPaymentNgn = payment;
     if (payment < offPeakMonthPaymentNgn) offPeakMonthPaymentNgn = payment;
 
-    const label =
-      i < MONTH_NAMES.length
-        ? MONTH_NAMES[i]
-        : `Month ${i + 1}${isHarvestPeak ? " (Harvest)" : ""}`;
+    const periodLabel =
+      params.cadence === "cycle-aligned"
+        ? `Month ${i + 1}${isPeakCycle ? " (Peak Demand)" : " (Standard)"}`
+        : `Month ${i + 1}`;
 
     schedule.push({
       installmentNumber: i + 1,
-      monthLabel: label,
+      periodLabel,
       principalNgn: principalShare,
       feeNgn: feeShare,
       totalPaymentNgn: payment,
       remainingBalanceNgn: remainingTotal,
       ownershipPercent,
-      isHarvestPeak,
+      isPeakCycle,
     });
   }
 

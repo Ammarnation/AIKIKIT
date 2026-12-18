@@ -17,18 +17,29 @@ export type ApplicationStage =
   | "Active Repayment"
   | "Ownership Transferred";
 
+export type OccupationSector =
+  | "Fashion & Tailoring"
+  | "Automotive & Diagnostics"
+  | "Agriculture"
+  | "Welding & Fabrication"
+  | "Carpentry & Woodwork"
+  | "Media & Production"
+  | "Skilled Trades & Artisans";
+
 export type EquipmentCategory =
   | "All"
-  | "Irrigation"
-  | "Land Prep"
-  | "Post-Harvest"
-  | "Cold Storage"
-  | "Processing";
+  | "Fashion & Tailoring"
+  | "Automotive & Diagnostics"
+  | "Agriculture"
+  | "Welding & Fabrication"
+  | "Carpentry & Woodwork"
+  | "Media & Production";
 
 export interface EquipmentItem {
   id: string;
   name: string;
   category: Exclude<EquipmentCategory, "All">;
+  recommendedForOccupations: OccupationSector[];
   priceNgn: number;
   supplierName: string;
   supplierLocation: string;
@@ -37,35 +48,36 @@ export interface EquipmentItem {
   leadTimeDays: number;
   stockCount: number;
   imagePath?: string;
-  schematicType?: "drip_kit" | "cassava_grater";
+  schematicType?: "carpentry_saw" | "media_kit";
   shortSpec: string;
   description: string;
   keySpecs: { label: string; value: string }[];
-  idealCrops: string;
+  idealUseCases: string;
 }
 
-export interface FarmerApplication {
+export interface ApplicantProfile {
   id: string;
   fullName: string;
   phone: string;
-  communityLga: string;
+  cityOrArea: string;
   state: string;
-  farmingExperienceYears: number;
+  occupation: string;
+  industrySector: OccupationSector;
+  experienceYears: number;
   experienceSummary: string;
-  farmlandHectares: number;
-  farmlandAccessType: string;
-  farmlandVerified: boolean;
-  waterSource: string;
-  primaryCrops: string;
+  workspaceAccessType: string;
+  workspaceVerified: boolean;
+  operatingConditions: string;
+  primaryActivitiesAndDemand: string;
   equipmentId: string;
   equipmentName: string;
-  equipmentCategory: string;
+  equipmentCategory: Exclude<EquipmentCategory, "All">;
   equipmentCostNgn: number;
   currentMonthlyRevenueNgn: number;
   projectedMonthlyRevenueNgn: number;
   monthlyExpensesNgn: number;
   desiredTenureMonths: number;
-  cooperativeName: string;
+  associationOrGuarantor: string;
   productivityGoal: string;
   portraitPath?: string;
   stage: ApplicationStage;
@@ -73,11 +85,13 @@ export interface FarmerApplication {
   paidInstallments: number;
   totalInstallments: number;
   submittedAt: string;
-  isDemoMusa?: boolean;
+  demoTag?: string;
 }
 
 export interface AiReadinessAssessment {
+  readinessScore: number;
   readinessTier: "High Readiness" | "Moderate Readiness" | "Early Stage / Needs Support";
+  occupationCriteriaEvaluated: string[];
   readinessSummary: string;
   applicantStrengths: { title: string; detail: string }[];
   potentialRisks: { risk: string; severity: "Low" | "Moderate" | "Elevated"; mitigation: string }[];
@@ -85,6 +99,7 @@ export interface AiReadinessAssessment {
     verdict: "Well Matched" | "Suitable with Conditions" | "Needs Re-scoping";
     rationale: string;
     technicalFitNotes: string[];
+    recommendedAlternatives: string[];
   };
   repaymentCapacityAnalysis: {
     estimatedMonthlySurplusNgn: number;
@@ -92,10 +107,14 @@ export interface AiReadinessAssessment {
     stressTestNote: string;
   };
   recommendations: string[];
+  nextSteps: string[];
   assessmentExplanation: string;
   advisoryDisclaimer: string;
   assessedAt?: string;
+  providerUsed?: "Groq" | "Gemini" | "Sample";
   modelUsed?: string;
+  fallbackUsed?: boolean;
+  isSampleFallback?: boolean;
 }
 
 export interface NotificationItem {
@@ -109,11 +128,11 @@ export interface NotificationItem {
 
 export interface RepaymentScheduleRow {
   installmentNumber: number;
-  monthLabel: string;
+  periodLabel: string;
   principalNgn: number;
   feeNgn: number;
   totalPaymentNgn: number;
   remainingBalanceNgn: number;
   ownershipPercent: number;
-  isHarvestPeak: boolean;
+  isPeakCycle: boolean;
 }
